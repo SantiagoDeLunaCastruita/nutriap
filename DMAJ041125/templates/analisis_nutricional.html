@@ -1,0 +1,102 @@
+{% extends "Base.html"%}
+
+{% block contenido %}
+<div class="container mt-4">
+    <h1 class="text-center text-success">Análisis Nutricional de Ingredientes</h1>
+    <p class="text-center">Analiza el valor nutricional de tus ingredientes usando Spoonacular API</p>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <form method="POST" class="bg-light p-4 rounded shadow">
+                <div class="mb-3">
+                    <label for="ingredientes" class="form-label">Ingresa los ingredientes con cantidades:</label>
+                    <textarea class="form-control" id="ingredientes" name="ingredientes" rows="4" 
+                              placeholder="Ej: 2 huevos grandes
+1 taza de harina
+200g de pollo
+1 cebolla mediana">{{ ingredientes if ingredientes }}</textarea>
+                    <div class="form-text">Ingresa un ingrediente por línea con su cantidad</div>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Analizar Nutrición</button>
+            </form>
+        </div>
+    </div>
+
+    {% if datos %}
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-10">
+            <div class="bg-white p-4 rounded shadow">
+                <h3 class="text-primary">Resultados del Análisis</h3>
+                
+                {% for item in datos %}
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h5>{{ item.name }}</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if item.nutrition %}
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Información Nutricional:</h6>
+                                <ul class="list-group">
+                                    <li class="list-group-item">
+                                        <strong>Calorías:</strong> {{ item.nutrition.nutrients[0].amount|round|int }} kcal
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>Proteína:</strong> 
+                                        {% for nutrient in item.nutrition.nutrients %}
+                                            {% if nutrient.name == 'Protein' %}
+                                                {{ nutrient.amount|round(1) }} g
+                                            {% endif %}
+                                        {% endfor %}
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>Grasas:</strong> 
+                                        {% for nutrient in item.nutrition.nutrients %}
+                                            {% if nutrient.name == 'Fat' %}
+                                                {{ nutrient.amount|round(1) }} g
+                                            {% endif %}
+                                        {% endfor %}
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Carbohidratos:</h6>
+                                <ul class="list-group">
+                                    <li class="list-group-item">
+                                        <strong>Carbohidratos:</strong> 
+                                        {% for nutrient in item.nutrition.nutrients %}
+                                            {% if nutrient.name == 'Carbohydrates' %}
+                                                {{ nutrient.amount|round(1) }} g
+                                            {% endif %}
+                                        {% endfor %}
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>Fibra:</strong> 
+                                        {% for nutrient in item.nutrition.nutrients %}
+                                            {% if nutrient.name == 'Fiber' %}
+                                                {{ nutrient.amount|round(1) }} g
+                                            {% endif %}
+                                        {% endfor %}
+                                    </li>
+                                    <li class="list-group-item">
+                                        <strong>Azúcar:</strong> 
+                                        {% for nutrient in item.nutrition.nutrients %}
+                                            {% if nutrient.name == 'Sugar' %}
+                                                {{ nutrient.amount|round(1) }} g
+                                            {% endif %}
+                                        {% endfor %}
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock contenido %}

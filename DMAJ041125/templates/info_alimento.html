@@ -1,0 +1,66 @@
+{% extends "Base.html"%}
+
+{% block contenido %}
+<div class="container mt-4">
+    <h1 class="text-center text-success">Información de Alimentos</h1>
+    <p class="text-center">Consulta información nutricional de alimentos específicos</p>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <form method="POST" class="bg-light p-4 rounded shadow">
+                <div class="mb-3">
+                    <label for="alimento" class="form-label">Nombre del alimento:</label>
+                    <input type="text" class="form-control" id="alimento" name="alimento" 
+                           value="{{ alimento_buscado if alimento_buscado }}" 
+                           placeholder="Ej: manzana, pollo, arroz integral, brócoli...">
+                </div>
+                <button type="submit" class="btn btn-success w-100">Buscar Información</button>
+            </form>
+        </div>
+    </div>
+
+    {% if alimentos %}
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-10">
+            <div class="bg-white p-4 rounded shadow">
+                <h3 class="text-primary">Resultados para "{{ alimento_buscado }}"</h3>
+                
+                {% for alimento in alimentos %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ alimento.name }}</h5>
+                        <p class="card-text">
+                            {% if alimento.image %}
+                            <img src="https://spoonacular.com/cdn/ingredients_100x100/{{ alimento.image }}" 
+                                 alt="{{ alimento.name }}" class="float-end ms-3">
+                            {% endif %}
+                            
+                            <strong>ID:</strong> {{ alimento.id }}<br>
+                            <strong>Categoría:</strong> {{ alimento.aisle if alimento.aisle else 'No especificada' }}
+                        </p>
+                        
+                        <div class="mt-3">
+                            <h6>Posibles unidades de medida:</h6>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="badge bg-secondary">cucharadita</span>
+                                <span class="badge bg-secondary">cucharada</span>
+                                <span class="badge bg-secondary">taza</span>
+                                <span class="badge bg-secondary">gramos</span>
+                                <span class="badge bg-secondary">onzas</span>
+                                <span class="badge bg-secondary">unidad</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                
+                <div class="alert alert-info mt-3">
+                    <strong>Nota:</strong> Para obtener información nutricional detallada de este alimento, 
+                    utiliza la función de "Análisis de Ingredientes" ingresando la cantidad específica.
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock contenido %}

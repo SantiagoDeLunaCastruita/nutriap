@@ -1,0 +1,83 @@
+{% extends "Base.html"%}
+
+{% block contenido %}
+<div class="container mt-4">
+    <h1 class="text-center text-success">Buscar Recetas por Ingredientes</h1>
+    <p class="text-center">Encuentra recetas que puedes hacer con los ingredientes que tienes</p>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <form method="POST" class="bg-light p-4 rounded shadow">
+                <div class="mb-3">
+                    <label for="ingredientes_recetas" class="form-label">Ingredientes que tienes:</label>
+                    <input type="text" class="form-control" id="ingredientes_recetas" name="ingredientes_recetas" 
+                           value="{{ ingredientes if ingredientes }}" 
+                           placeholder="Ej: pollo, arroz, cebolla, tomate, ajo">
+                    <div class="form-text">Separa los ingredientes con comas</div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="dieta" class="form-label">Dieta:</label>
+                            <select class="form-select" id="dieta" name="dieta">
+                                <option value="">Cualquier dieta</option>
+                                <option value="gluten free">Sin gluten</option>
+                                <option value="ketogenic">Keto</option>
+                                <option value="vegetarian">Vegetariana</option>
+                                <option value="vegan">Vegana</option>
+                                <option value="pescetarian">Pescetariana</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-success w-100">Buscar Recetas</button>
+            </form>
+        </div>
+    </div>
+
+    {% if recetas %}
+    <div class="row mt-4">
+        <h3 class="text-center mb-4">Recetas Encontradas</h3>
+        {% for receta in recetas %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <img src="{{ receta.image }}" class="card-img-top" alt="{{ receta.title }}" 
+                     style="height: 200px; object-fit: cover;">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ receta.title }}</h5>
+                    
+                    <div class="mb-2">
+                        <strong>Tiempo:</strong> {{ receta.readyInMinutes }} minutos<br>
+                        <strong>Porciones:</strong> {{ receta.servings }}
+                    </div>
+                    
+                    {% if receta.nutrition %}
+                    <div class="mb-2">
+                        <strong>Nutrición por porción:</strong><br>
+                        <small>
+                            Calorías: {{ receta.nutrition.nutrients[0].amount|round|int }} kcal<br>
+                            Proteína: 
+                            {% for nutrient in receta.nutrition.nutrients %}
+                                {% if nutrient.name == 'Protein' %}
+                                    {{ nutrient.amount|round(1) }}g
+                                {% endif %}
+                            {% endfor %}
+                        </small>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="mt-auto">
+                        <a href="{{ receta.sourceUrl }}" target="_blank" class="btn btn-outline-success btn-sm w-100">
+                            Ver Receta Completa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock contenido %}

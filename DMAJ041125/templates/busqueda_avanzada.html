@@ -1,0 +1,133 @@
+{% extends "Base.html"%}
+
+{% block contenido %}
+<div class="container mt-4">
+    <h1 class="text-center text-success">Búsqueda Avanzada de Recetas</h1>
+    <p class="text-center">Encuentra recetas con filtros específicos</p>
+
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <form method="POST" class="bg-light p-4 rounded shadow">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="query" class="form-label">Palabras clave:</label>
+                            <input type="text" class="form-control" id="query" name="query" 
+                                   value="{{ query if query }}" 
+                                   placeholder="Ej: pasta, ensalada, postre...">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="dieta" class="form-label">Tipo de dieta:</label>
+                            <select class="form-select" id="dieta" name="dieta">
+                                <option value="">Cualquier dieta</option>
+                                <option value="gluten free">Sin gluten</option>
+                                <option value="ketogenic">Keto</option>
+                                <option value="vegetarian">Vegetariana</option>
+                                <option value="lacto-vegetarian">Lacto-vegetariana</option>
+                                <option value="ovo-vegetarian">Ovo-vegetariana</option>
+                                <option value="vegan">Vegana</option>
+                                <option value="pescetarian">Pescetariana</option>
+                                <option value="paleo">Paleo</option>
+                                <option value="primal">Primal</option>
+                                <option value="low FODMAP">Low FODMAP</option>
+                                <option value="whole30">Whole30</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="intolerancias" class="form-label">Intolerancias:</label>
+                            <select class="form-select" id="intolerancias" name="intolerancias">
+                                <option value="">Ninguna</option>
+                                <option value="dairy">Lácteos</option>
+                                <option value="egg">Huevo</option>
+                                <option value="gluten">Gluten</option>
+                                <option value="grain">Granos</option>
+                                <option value="peanut">Maní</option>
+                                <option value="seafood">Mariscos</option>
+                                <option value="sesame">Sésamo</option>
+                                <option value="shellfish">Crustáceos</option>
+                                <option value="soy">Soya</option>
+                                <option value="sulfite">Sulfitos</option>
+                                <option value="tree nut">Frutos secos</option>
+                                <option value="wheat">Trigo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="tipo_comida" class="form-label">Tipo de comida:</label>
+                            <select class="form-select" id="tipo_comida" name="tipo_comida">
+                                <option value="">Cualquier tipo</option>
+                                <option value="main course">Plato principal</option>
+                                <option value="side dish">Acompañamiento</option>
+                                <option value="dessert">Postre</option>
+                                <option value="appetizer">Entrada</option>
+                                <option value="salad">Ensalada</option>
+                                <option value="bread">Pan</option>
+                                <option value="breakfast">Desayuno</option>
+                                <option value="soup">Sopa</option>
+                                <option value="beverage">Bebida</option>
+                                <option value="sauce">Salsa</option>
+                                <option value="marinade">Marinada</option>
+                                <option value="fingerfood">Bocadillo</option>
+                                <option value="snack">Snack</option>
+                                <option value="drink">Bebida</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="max_preparacion" class="form-label">Tiempo máximo (minutos):</label>
+                            <input type="number" class="form-control" id="max_preparacion" name="max_preparacion" 
+                                   min="1" max="300" placeholder="Ej: 30">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">Buscar Recetas</button>
+            </form>
+        </div>
+    </div>
+
+    {% if recetas %}
+    <div class="row mt-4">
+        <h3 class="text-center mb-4">Resultados de la Búsqueda</h3>
+        {% for receta in recetas %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card h-100">
+                <img src="{{ receta.image }}" class="card-img-top" alt="{{ receta.title }}" 
+                     style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">{{ receta.title }}</h5>
+                    <p class="card-text">
+                        <small class="text-muted">
+                            ⏱️ {{ receta.readyInMinutes }} min | 
+                            🍽️ {{ receta.servings }} porciones<br>
+                            🔥 {{ receta.nutrition.nutrients[0].amount|round|int }} kcal
+                        </small>
+                    </p>
+                    <div class="mb-2">
+                        {% for dieta in receta.diets[:3] %}
+                        <span class="badge bg-primary me-1 mb-1">{{ dieta }}</span>
+                        {% endfor %}
+                    </div>
+                    <a href="{{ receta.sourceUrl }}" target="_blank" class="btn btn-outline-success btn-sm">
+                        Ver Receta
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock contenido %}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es-mx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriApp</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body class="container-md bg-info-subtle">
+    <div class=" bg-success">
+        <h1 class="text-center font-Aria">{% block titulo %}{% endblock titulo %}</h1>
+    </div>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary bg-danger-subtle">
+        <div class="container-fluid ">
+            <a class="navbar-brand" href="/calculadora">Herramientas</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/">Inicio</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Nutrición
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/analisis_nutricional">Análisis de Ingredientes</a></li>
+                            <li><a class="dropdown-item" href="/buscar_recetas">Buscar Recetas</a></li>
+                            <li><a class="dropdown-item" href="/recomendar_recetas">Recomendaciones</a></li>
+                            <li><a class="dropdown-item" href="/busqueda_avanzada">Búsqueda Avanzada</a></li>
+                            <li><a class="dropdown-item" href="/info_alimento">Info Alimentos</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Perfil
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/registro">Registrarse</a></li>
+                            <li><a class="dropdown-item" href="/sesion">Iniciar sesion</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Perfil</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mensajes flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' else 'success' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <h3 class="text-center">Pagina de Nutricion</h3>
+    <h2 class="text-center">Tu aliado digital para una vida más saludable</h2>
+    <p>
+        En NutriApp te ayudamos a alcanzar tus metas de bienestar de forma fácil y personalizada. Descubre planes de
+        alimentación adaptados a tus necesidades, lleva un control de tus hábitos diarios y aprende a nutrirte mejor con
+        herramientas basadas en ciencia y tecnología.
+
+        Ya sea que busques bajar de peso, ganar masa muscular o simplemente comer mejor, en NutriApp encontrarás todo lo
+        que necesitas para cuidar tu salud y sentirte bien cada día.
+
+        Empieza hoy mismo y transforma tu nutrición con inteligencia. 🌿
+    </p>
+    
+    <h3>¿Que puedes encontrar?</h3>
+    <ul>
+        <li><strong>Herramientas:</strong> Calculadora TMB, análisis nutricional</li>
+        <li><strong>Análisis de Ingredientes:</strong> Información nutricional detallada</li>
+        <li><strong>Buscador de Recetas:</strong> Encuentra recetas por ingredientes</li>
+        <li><strong>Recomendaciones:</strong> Platillos basados en lo que tienes</li>
+        <li><strong>Búsqueda Avanzada:</strong> Filtros por dieta, intolerancias, tiempo</li>
+        <li><strong>Info Alimentos:</strong> Información nutricional de alimentos</li>
+    </ul>
+
+    <section>
+    {%block contenido%} 
+    {%endblock %}
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+</body>
+
+</html>

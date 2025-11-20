@@ -1,0 +1,77 @@
+{% extends "Base.html"%}
+
+{% block contenido %}
+<main class="container w-25">
+        <h1 class="text-center">Crea una cuenta</h1>
+        <p class="text-center"  >Es rapido y facil</p>
+        <section>
+            <form>
+                <div class="row mb-2">
+                    <div class="col">
+                        <input type="text" class="form-control" placeholder="Nombre">
+                    </div>
+                    <div class="col">
+                        <input type="text" class="form-control" placeholder="Apellido">
+                    </div>
+                </div>
+
+            </form>
+            <label for="nombre" id="fecha de nacimiento" name="fecha de nacimiento" class="form-label">Fecha de nacimiento</label>
+            <input type="number" id="dia de nacimiento " name="dia de nacimiento " placeholder="Dia">
+            <input type="text" id="mes de nacimiento" name="mes de nacimiento " placeholder="Mes">
+            <input type="number" id="ano de nacimiento" name="ano de nacimiento " placeholder="Año">
+            <form action="#">
+                <label for="Mujer" class="form-label">Mujer</label>
+                <input type="checkbox" name="Mujer" id="Mujer">
+                <label for="Hombre" class="form-label">Hombre</label>
+                <input type="checkbox" name="Hombre" id="Hombre">
+                    <label for="otro" class="form-label">otro</label>
+                <input type="checkbox" name="otro" id="otro">
+                <label for="prefoero_no_decirlo" class="form-label">prefiero no decilo </label>
+                <input type="checkbox" name="prefiero_no_decirlo" id="prefiero_no_decirlo">
+                
+                <label for="todos_los_anteriores" class="form-label">Todos los anteriores</label>
+                <input type="checkbox" name="todos_los_anteriores" id="todos_los_anteriores">
+            </form>
+            <form action="#">
+                <div>
+                    Nivel de actividad fisica
+                    <select  class="text-secondary">
+                        <option>Sedentario</option>
+                        <option>Actividad ligera</option>
+                        <option>Actividad moderada</option>
+                        <option>Actividad intensa</option>
+                        <option>Actividad muy intensa</option>
+                    </select>
+                </div>
+            </form>
+
+                   <div class="row mb-2">
+                    <div class="col">
+                        <input type="text" class="form-control" id="enfermedades?" name="enfermedades?" placeholder="enfermedades?">
+                    </div>
+                </div>
+                <div class="row mb-2">
+     <div class="col">
+                        <input type="text" class="form-control" id="alergias?" name="alergias?" placeholder="alergias?">
+                    </div>
+                </div></div> 
+
+            <input type="text" class="form-control" placeholder="Numero de celular o correo electronico">
+            <input type="password" class="form-control" placeholder="Contraseña nueva">
+            <p class="text-secondary">Es posible que las personas que usan nuestro servicio hayan subido tu información de contacto a Facebook.
+                Al hacer clic en "Registrarte", aceptas nuestras Condiciones, la Política de privacidad y la Política de cookies. Es posible que te enviemos notificaciones por SMS, que puedes desactivar cuando quieras.</p>
+            <div class="text-center">
+            <button type="submit" class="btn btn-success">Registrarte</button>
+            </div>
+            <div class="text-center">
+            <a href="https://www.facebook.com/login/?privacy_mutation_token=eyJ0eXBlIjowLCJjcmVhdGlvbl90aW1lIjoxNzU5NDEzMjg2LCJjYWxsc2l0ZV9pZCI6MjY5NTQ4NDUzMDcyMDk1MX0%3D">¿Ya tienes cuenta?</a>
+            </div>
+             <div class="text-center">
+          <li><a class="dropdown-item" href="/politicas de seguridad">politicas</a></li>
+            </div>
+        </section>
+    
+    </main>
+
+{% endblock contenido %}
